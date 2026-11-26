@@ -316,6 +316,7 @@ body {
     animation: flutuar 3s ease-in-out infinite;
   }
 }
+<<<<<<< HEAD
 button:disabled {
   cursor: progress;
   opacity: 0.75;
@@ -341,3 +342,5 @@ button.ocupado::before {
     animation: girar 0.7s linear infinite;
   }
 }
+=======
+>>>>>>> cc9954cb1d01d0a7de973039377e9766aaf3a6b4
