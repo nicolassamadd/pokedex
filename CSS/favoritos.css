@@ -1,0 +1,58 @@
+@import url("style.css");
+.cards-pokemon {
+  grid-template-columns: repeat(3, 1fr);
+}
+.card,
+.card.planta,
+.card.fogo,
+.card.agua,
+.card.eletrico,
+.card.exotico {
+  background: #17171d;
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.card > img {
+  height: 150px;
+  border-radius: 0;
+  background: #000;
+}
+.card.planta > img {
+  background: linear-gradient(#2a7a80, #0c2a1a);
+}
+.card.fogo > img {
+  background: linear-gradient(#d4600a, #2a1004);
+}
+.card.agua > img {
+  background: linear-gradient(#2d7bd6, #0b2a5a);
+}
+.card.eletrico > img {
+  background: linear-gradient(#e0c000, #2a2400);
+}
+.informacoes {
+  padding: 14px 44px 14px 14px;
+}
+.tipo {
+  background: none;
+  border: 1px solid var(--ouro);
+  color: var(--ouro-claro);
+}
+.medidas {
+  color: var(--mudo);
+}
+.informacoes::after {
+  border: 1px solid #2a2a2a;
+}
+@media (max-width: 900px) {
+  .cards-pokemon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .cards-pokemon {
+    grid-template-columns: 1fr;
+  }
+}
