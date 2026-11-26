@@ -286,7 +286,6 @@
     order: 3;
   }
 }
-<<<<<<< HEAD
 .ficha .btn-favorito:disabled {
   opacity: 0.5;
 }
@@ -309,5 +308,3 @@
 .secao .erro-carga {
   max-width: 420px;
 }
-=======
->>>>>>> cc9954cb1d01d0a7de973039377e9766aaf3a6b4

@@ -216,7 +216,6 @@ body {
     animation: flutuar 3s ease-in-out infinite;
   }
 }
-<<<<<<< HEAD
 button:disabled {
   cursor: progress;
   opacity: 0.75;
@@ -247,5 +246,3 @@ button.ocupado::before {
   border: 1px solid #f5c400;
   color: #ffd400;
 }
-=======
->>>>>>> cc9954cb1d01d0a7de973039377e9766aaf3a6b4
