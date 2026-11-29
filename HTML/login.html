@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/login.css">
+    <link rel="stylesheet" href="../CSS/login.css">
     <title>Login - Pokedex</title>
 </head>
 
@@ -12,32 +12,43 @@
     <main class="container">
         <section class="login-box" aria-labelledby="titulo-login">
             <header class="logo-topo">
-                <img src="/IMG/dragao.png" alt="Dragão soltando fogo." class="logo-dragao">
-                <h1 id="titulo-login"><img src="/IMG/img-login.png" alt="Login" class="titulo-img"></h1>
+                <img src="../IMG/dragao.png" alt="Dragão soltando fogo." class="logo-dragao">
+                <h1 id="titulo-login"><img src="../IMG/img-login.png" alt="Login" class="titulo-img"></h1>
             </header>
 
             <form id="form-login">
                 <div class="campo">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                     <label for="email">E-mail</label>
                     <input type="email" id="email" name="email" required placeholder="E-MAIL" autocomplete="email">
                 </div>
 
                 <div class="campo campo-espacamento">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
                     <label for="senha">Senha</label>
                     <input type="password" id="senha" name="senha" required placeholder="SENHA" autocomplete="current-password">
-                    <button type="button" class="btn-olho" data-olho="senha" aria-label="Mostrar senha">Mostrar</button>
+                    <button type="button" class="btn-olho" data-olho="senha" aria-label="Mostrar senha">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg>
+                    </button>
                 </div>
 
-                <button type="submit" class="btn-entrar">ENTRAR</button>
+                <button type="submit" class="btn-entrar">
+                    <svg class="raio" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+                    <span>ENTRAR</span>
+                    <svg class="raio" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+                </button>
             </form>
 
-            <p class="esqueceu"><a href="/HTML/rec.senha.html">Esqueceu sua senha?</a></p>
-            <a href="/HTML/cadastro.html" class="btn-criar-conta">CRIAR CONTA</a>
+            <p class="esqueceu"><a href="rec.senha.html">Esqueceu sua senha?</a></p>
+            <a href="cadastro.html" class="btn-criar-conta">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/></svg>
+                <span>CRIAR CONTA</span>
+            </a>
         </section>
 
         <aside class="ilustracao">
-            <img src="/IMG/pokedex.png" alt="Pokédex">
-            <img src="/IMG/pikachu.png" alt="Imagem do pokemon Pikachu.">
+            <img src="../IMG/pokedex.png" alt="Pokédex">
+            <img src="../IMG/pikachu.png" alt="Imagem do pokemon Pikachu.">
         </aside>
     </main>
 

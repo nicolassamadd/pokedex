@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
     <title>Página Inicial - Pokedex</title>
 </head>
 
@@ -14,27 +14,27 @@
         <button type="button" class="menu-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista"></button>
         <nav id="menu-lista" class="menu-lista" aria-label="Menu principal" hidden>
             <ul>
-                <li><a href="/HTML/perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
-                <li><a href="/HTML/favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
-                <li><a href="/HTML/index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
+                <li><a href="perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
+                <li><a href="favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
+                <li><a href="index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
                 <li><button type="button" class="sair" id="btn-sair"><span class="icone" aria-hidden="true">⎋</span>Sair / Deslogar</button></li>
             </ul>
         </nav>
-        <a href="/HTML/index.html" class="logo"><img src="/IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
-        <a href="/HTML/perfil.html" class="btn-user" aria-label="Meu perfil"><img src="/IMG/user.png" alt="" class="imgUser"></a>
+        <a href="index.html" class="logo"><img src="../IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
+        <a href="perfil.html" class="btn-user" aria-label="Meu perfil"><img src="../IMG/user.png" alt="" class="imgUser"></a>
     </header>
     <main id="conteudo">
         <h1 class="so-leitor">Pokédex</h1>
         <section class="hero-carrossel" aria-label="Pokémons em destaque">
             <div class="slides">
-                <button type="button" class="seta" id="slide-anterior" aria-label="Pokémon anterior">←</button>
+                <button type="button" class="seta" id="slide-anterior" aria-label="Pokémon anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
                 <div class="imgSlide" id="slides">
-                    <figure><img src="/IMG/mini-bagon.jpg" alt="Imagem do pokemon Bagon."><figcaption class="so-leitor">Bagon</figcaption></figure>
-                    <figure><img src="/IMG/mini-charmander.jpg" alt="Imagem do pokemon Charmander."><figcaption class="so-leitor">Charmander</figcaption></figure>
-                    <figure><img src="/IMG/mini-axew.jpg" alt="Imagem do pokemon Axew."><figcaption class="so-leitor">Axew</figcaption></figure>
-                    <figure><img src="/IMG/mini-squirtle.jpg" alt="Imagem do pokemon Squirtle."><figcaption class="so-leitor">Squirtle</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Imagem do pokemon Charizard."><figcaption class="so-leitor">Charizard</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Imagem do pokemon Pikachu."><figcaption class="so-leitor">Pikachu</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Imagem do pokemon Bulbasaur."><figcaption class="so-leitor">Bulbasaur</figcaption></figure>
+                    <figure><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Imagem do pokemon Squirtle."><figcaption class="so-leitor">Squirtle</figcaption></figure>
                 </div>
-                <button type="button" class="seta" id="slide-proximo" aria-label="Próximo Pokémon">→</button>
+                <button type="button" class="seta" id="slide-proximo" aria-label="Próximo Pokémon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 

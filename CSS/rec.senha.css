@@ -7,6 +7,9 @@
 .login-box {
   max-width: none;
 }
+.btn-entrar {
+  justify-content: center;
+}
 .recuperar h1 {
   font-size: 1.6rem;
   letter-spacing: 0.2rem;

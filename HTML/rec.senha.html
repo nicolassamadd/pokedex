@@ -4,24 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/rec.senha.css">
+    <link rel="stylesheet" href="../CSS/rec.senha.css">
     <title>Recuperar Senha - Pokedex</title>
 </head>
 
 <body data-pagina="recuperar">
     <main class="container">
         <section class="login-box recuperar" aria-labelledby="titulo-rec">
-            <a href="/HTML/login.html" class="voltar-login">&#8592; Voltar para o login</a>
+            <a href="login.html" class="voltar-login">&#8592; Voltar para o login</a>
             <h1 id="titulo-rec">Recuperar Senha</h1>
             <p>Digite seu e-mail para receber instruções de recuperação de senha.</p>
 
             <form id="form-recuperar">
                 <div class="campo">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                     <label for="email">E-mail</label>
                     <input type="email" id="email" name="email" required placeholder="E-MAIL" autocomplete="email">
                 </div>
 
                 <div class="campo campo-espacamento" id="bloco-nova-senha" hidden>
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
                     <label for="senha">Nova senha</label>
                     <input type="password" id="senha" name="senha" minlength="6" placeholder="NOVA SENHA" autocomplete="new-password">
                 </div>

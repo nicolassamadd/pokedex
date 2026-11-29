@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/perfil.css">
+    <link rel="stylesheet" href="../CSS/perfil.css">
     <title>Perfil - Pokedex</title>
 </head>
 
@@ -14,18 +14,18 @@
         <button type="button" class="menu-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista"></button>
         <nav id="menu-lista" class="menu-lista" aria-label="Menu principal" hidden>
             <ul>
-                <li><a href="/HTML/perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
-                <li><a href="/HTML/favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
-                <li><a href="/HTML/index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
+                <li><a href="perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
+                <li><a href="favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
+                <li><a href="index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
                 <li><button type="button" class="sair" id="btn-sair"><span class="icone" aria-hidden="true">⎋</span>Sair / Deslogar</button></li>
             </ul>
         </nav>
-        <a href="/HTML/index.html" class="logo"><img src="/IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
-        <a href="/HTML/perfil.html" class="btn-user" aria-label="Meu perfil"><img src="/IMG/user.png" alt="" class="imgUser"></a>
+        <a href="index.html" class="logo"><img src="../IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
+        <a href="perfil.html" class="btn-user" aria-label="Meu perfil"><img src="../IMG/user.png" alt="" class="imgUser"></a>
     </header>
     <main id="conteudo" class="perfil">
         <section class="perfil-card" aria-labelledby="nome-treinador">
-            <img src="/IMG/user.png" alt="Foto do treinador" class="avatar">
+            <img src="../IMG/user.png" alt="Foto do treinador" class="avatar">
             <h1 id="nome-treinador">Nome do Treinador</h1>
             <p id="email-treinador">treinador@email.com</p>
             <p id="desde-treinador">Treinador desde 2026</p>
@@ -53,7 +53,6 @@
                     <label for="senha">Nova senha<input type="password" id="senha" name="senha" minlength="6" placeholder="Deixe em branco para manter" autocomplete="new-password"></label>
                     <button type="submit" class="btn">Salvar alterações</button>
                 </form>
-                <button type="button" class="btn sair" id="btn-excluir-conta">Excluir conta</button>
             </section>
         </div>
     </main>

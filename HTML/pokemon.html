@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/pokemon.css">
+    <link rel="stylesheet" href="../CSS/pokemon.css">
     <title>Pokémon - Pokedex</title>
 </head>
 
@@ -14,26 +14,24 @@
         <button type="button" class="menu-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lista"></button>
         <nav id="menu-lista" class="menu-lista" aria-label="Menu principal" hidden>
             <ul>
-                <li><a href="/HTML/perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
-                <li><a href="/HTML/favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
-                <li><a href="/HTML/index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
+                <li><a href="perfil.html"><span class="icone" aria-hidden="true">👤</span>Perfil</a></li>
+                <li><a href="favoritos.html"><span class="icone" aria-hidden="true">♥</span>Meus favoritos <span class="contador" hidden>0</span></a></li>
+                <li><a href="index.html"><span class="icone" aria-hidden="true">⚡</span>Mais Pokémons</a></li>
                 <li><button type="button" class="sair" id="btn-sair"><span class="icone" aria-hidden="true">⎋</span>Sair / Deslogar</button></li>
             </ul>
         </nav>
-        <a href="/HTML/index.html" class="logo"><img src="/IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
-        <a href="/HTML/perfil.html" class="btn-user" aria-label="Meu perfil"><img src="/IMG/user.png" alt="" class="imgUser"></a>
+        <a href="index.html" class="logo"><img src="../IMG/dragao.png" alt="Pokédex - dragão soltando fogo." class="imagemHeader"></a>
+        <a href="perfil.html" class="btn-user" aria-label="Meu perfil"><img src="../IMG/user.png" alt="" class="imgUser"></a>
     </header>
     <main id="conteudo" class="pagina-pokemon carregando">
         <div class="barra">
-            <a href="/HTML/index.html"><img src="/IMG/seta.png" alt="Voltar para a página inicial." class="setaVoltar"></a>
+            <a href="index.html" class="setaVoltar" aria-label="Voltar para a página inicial.">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </a>
             <form class="pesquisa" role="search">
                 <label for="pesquisar" class="so-leitor">Pesquisar Pokémon</label>
                 <input type="search" placeholder="Pesquisar Pokémon" id="pesquisar" autocomplete="off">
             </form>
-        </div>
-
-        <div class="titulo-pokemon">
-            <h1><span id="nome-pokemon">Carregando...</span><small id="numero-pokemon"></small></h1>
         </div>
 
         <div class="detalhe">
@@ -45,11 +43,14 @@
                     <div><dt>Categoria</dt><dd id="categoria">-</dd></div>
                     <div><dt>Habilidades</dt><dd id="habilidades">-</dd></div>
                 </dl>
-                <button type="button" class="btn-favorito" id="btn-favorito" disabled>♡ Favoritar</button>
+                <button type="button" class="btn-favorito" id="btn-favorito">♡ Favoritar</button>
             </aside>
 
             <figure class="figura">
                 <img class="pokemon" id="imagem" alt="Imagem do pokemon.">
+                <figcaption class="titulo-pokemon">
+                    <h1><span id="nome-pokemon">Carregando...</span><small id="numero-pokemon"></small></h1>
+                </figcaption>
             </figure>
 
             <section class="estatistica" aria-labelledby="titulo-stats">
@@ -67,17 +68,12 @@
         </div>
 
         <section class="secao" aria-labelledby="titulo-formas">
-            <h2 class="hr" id="titulo-formas"><img src="/IMG/estrela.png" alt="">Formas / Variantes</h2>
+            <h2 class="hr" id="titulo-formas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Formas / Variantes</h2>
             <ul class="variantes" id="variantes"></ul>
         </section>
 
-        <section class="secao" aria-labelledby="titulo-evolucoes">
-            <h2 class="hr" id="titulo-evolucoes"><img src="/IMG/estrela.png" alt="">Evoluções</h2>
-            <ul class="variantes" id="evolucoes"></ul>
-        </section>
-
         <section class="secao" aria-labelledby="titulo-locais">
-            <h2 class="hr" id="titulo-locais"><img src="/IMG/pin.png" alt="">Onde encontrar?</h2>
+            <h2 class="hr" id="titulo-locais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Onde encontrar?</h2>
             <ul class="locais" id="locais"></ul>
         </section>
     </main>

@@ -42,6 +42,21 @@ main {
   padding: 24px 20px 40px;
   flex: 1;
 }
+body[data-pagina="index"] main {
+  position: relative;
+}
+body[data-pagina="index"] main::before {
+  content: "";
+  position: absolute;
+  top: 250px;
+  right: 40px;
+  width: 190px;
+  height: 190px;
+  background: url("../IMG/dragao-grande.png") center/contain no-repeat;
+  filter: invert(1);
+  opacity: 0.06;
+  pointer-events: none;
+}
 
 .so-leitor {
   position: absolute;
@@ -203,14 +218,24 @@ body.menu-aberto::before {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  border-radius: 10px;
-  border: 2px solid var(--ouro);
-  background: #000;
-  color: var(--ouro-claro);
-  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(#e0c94f, #b9a24b);
+  color: #000;
+}
+.seta svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .seta:hover {
-  background: #1b180a;
+  filter: brightness(1.1);
 }
 .imgSlide {
   flex: 1;
@@ -223,13 +248,16 @@ body.menu-aberto::before {
 .imgSlide img {
   width: 140px;
   height: 100px;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 6px;
+  background: #0b0b0e;
   border-radius: 14px;
   border: 3px solid var(--ouro);
   display: block;
 }
 .imgSlide figure:first-child img {
   border-color: #f44;
+  background: linear-gradient(#f06a00, #8a1a1a);
 }
 .imgSlide figure:nth-child(2) {
   flex: 0 1 400px;
@@ -369,7 +397,9 @@ body.menu-aberto::before {
   padding: 0 34px 4px 2px;
 }
 .informacoes h2 {
-  font-size: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   margin-bottom: 4px;
 }
 .informacoes h2 a:hover {
@@ -560,80 +590,44 @@ footer {
   }
 }
 
+/* ---------- carregando e erro da API ---------- */
 .card.esqueleto {
   cursor: default;
-  border: 1px solid var(--borda);
-  background: linear-gradient(100deg, #15151b 30%, #262630 50%, #15151b 70%);
-  background-size: 300% 100%;
+  min-height: 219px;
+  background: linear-gradient(100deg, #1a1a21 30%, #2a2a33 50%, #1a1a21 70%) 0 0 / 200% 100%;
+  animation: brilho 1.2s linear infinite;
 }
-.card.esqueleto:hover {
-  transform: none;
-  box-shadow: none;
+@keyframes brilho {
+  to {
+    background-position: -200% 0;
+  }
 }
-.erro-carga {
-  grid-column: 1/-1;
-  width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .card.esqueleto {
+    animation: none;
+  }
+}
+.ver-mais:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.erro-api {
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding: 16px 20px;
   text-align: center;
-  padding: 26px 20px;
-  border: 1px dashed #ff6b6b;
-  border-radius: 14px;
-  color: #ffb3b3;
-  font-size: 0.9rem;
+  color: #ffb4ab;
+  background: #1d1013;
+  border: 1px solid #b8352c;
+  border-radius: 12px;
 }
-.erro-carga button {
+.erro-api button {
   margin-top: 12px;
+  padding: 8px 22px;
   background: #000;
   color: var(--ouro-claro);
   border: 1px solid var(--ouro-claro);
   border-radius: 10px;
-  padding: 7px 20px;
   font-weight: 600;
-}
-.mensagem.info {
-  background: rgba(224, 201, 79, 0.1);
-  border: 1px solid var(--ouro);
-  color: var(--ouro-claro);
-}
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-button.ocupado {
-  cursor: progress;
-}
-button.ocupado::before {
-  content: "";
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: 0.5em;
-  vertical-align: -0.12em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-}
-#pesquisar:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-@keyframes brilho {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card.esqueleto {
-    animation: brilho 1.2s linear infinite;
-  }
-  button.ocupado::before {
-    animation: girar 0.7s linear infinite;
-  }
+  cursor: pointer;
 }

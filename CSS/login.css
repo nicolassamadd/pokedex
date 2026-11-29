@@ -4,7 +4,9 @@
   --preto: #1a1a1a;
   --preto-suave: #222222;
   --texto-claro: #f2f2f2;
-  --placeholder: #8a8a8a;
+  --placeholder: #6f6f78;
+  --campo: #17171d;
+  --icone: #e8d56a;
   --dourado: #c9a227;
   --raio: 10px;
   --transicao: 0.25s ease;
@@ -40,12 +42,15 @@ body {
   flex-direction: column;
   gap: 1.2rem;
   max-width: 420px;
+  width: 100%;
+  justify-self: center;
 }
 
 .logo-topo {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.4rem;
   margin-bottom: 0.5rem;
 }
 
@@ -72,12 +77,24 @@ body {
 .campo {
   display: flex;
   align-items: center;
-  background-color: var(--preto-suave);
+  background-color: var(--campo);
   border-radius: var(--raio);
   padding: 0.9rem 1.1rem;
-  gap: 0.8rem;
+  gap: 0.9rem;
   border: 1px solid transparent;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.04);
   transition: border-color var(--transicao);
+}
+
+.campo .icone {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--icone);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .campo:focus-within {
@@ -94,41 +111,67 @@ body {
   border: none;
   outline: none;
   color: var(--texto-claro);
-  font-size: 0.95rem;
-  letter-spacing: 0.15rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.3rem;
   text-transform: uppercase;
 }
 
 .campo input::placeholder {
   color: var(--placeholder);
-  letter-spacing: 0.15rem;
+  letter-spacing: 0.3rem;
 }
 
 .btn-olho {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--texto-claro);
-  font-size: 0.75rem;
-  letter-spacing: 0.1rem;
-  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+
+.btn-olho svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--texto-claro);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-olho .risco {
+  display: none;
+}
+
+.btn-olho.ativo .risco {
+  display: block;
 }
 
 .btn-entrar {
   width: 100%;
   margin-top: 1.3rem;
-  background-color: var(--preto-suave);
-  color: var(--amarelo);
-  border: 1px solid var(--amarelo-escuro);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #26262e, #121217);
+  color: #f2f2f2;
+  border: 1px solid #3a331a;
   border-radius: var(--raio);
   padding: 0.9rem 1.3rem;
-  font-size: 0.95rem;
-  letter-spacing: 0.3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.4rem;
   font-weight: bold;
   cursor: pointer;
   transition:
     transform var(--transicao),
     box-shadow var(--transicao);
+}
+
+.btn-entrar .raio {
+  width: 18px;
+  height: 18px;
+  fill: var(--amarelo);
 }
 
 .btn-entrar:hover {
@@ -139,23 +182,25 @@ body {
 .esqueceu {
   margin-top: 1rem;
   text-align: center;
-  font-size: 0.85rem;
-  color: var(--preto);
+  font-size: 0.7rem;
+  letter-spacing: 0.1rem;
+  color: #6b5a12;
 }
 
 .esqueceu a {
-  color: var(--preto);
+  color: #6b5a12;
   text-decoration: underline;
 }
 
 .btn-criar-conta {
   width: 100%;
-  background: linear-gradient(180deg, #f6dd7a, #e8c94a);
+  background: linear-gradient(180deg, #f2de86, #cdb04a 55%, #e8d27a);
   border: 1px solid var(--dourado);
   border-radius: var(--raio);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
   padding: 0.9rem 1.3rem;
-  font-size: 0.9rem;
-  letter-spacing: 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3rem;
   font-weight: bold;
   color: var(--preto);
   cursor: pointer;
@@ -265,9 +310,22 @@ body {
   clip: rect(0 0 0 0);
 }
 .btn-criar-conta {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
   text-align: center;
   text-decoration: none;
+}
+
+.btn-criar-conta .icone {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--preto);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .esqueceu {
   margin-top: 0.2rem;
@@ -314,30 +372,5 @@ body {
   }
   .ilustracao img:last-child {
     animation: flutuar 3s ease-in-out infinite;
-  }
-}
-button:disabled {
-  cursor: progress;
-  opacity: 0.75;
-}
-button.ocupado::before {
-  content: "";
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: 0.5em;
-  vertical-align: -0.12em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-}
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  button.ocupado::before {
-    animation: girar 0.7s linear infinite;
   }
 }
