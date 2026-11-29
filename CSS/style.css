@@ -590,7 +590,6 @@ footer {
   }
 }
 
-/* ---------- carregando e erro da API ---------- */
 .card.esqueleto {
   cursor: default;
   min-height: 219px;

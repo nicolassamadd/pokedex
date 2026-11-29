@@ -1,6 +1,5 @@
 @import url("style.css");
 
-/* cabecalho preto com borda dourada (tela de detalhe do Figma) */
 .topo {
   background: #000;
   border-bottom: 1px solid var(--ouro-claro);
@@ -48,7 +47,6 @@
   background: #1b180a;
 }
 
-/* nome e numero ficam por cima da imagem */
 .titulo-pokemon {
   position: absolute;
   left: 0;

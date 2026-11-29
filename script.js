@@ -1,4 +1,3 @@
-
 const API = 'https://pokeapi.co/api/v2';
 
 const pokemons = [
@@ -254,14 +253,9 @@ function criarCard(p, posicao, animar, aoFavoritar) {
     return card;
 }
 
-// ---------------------------------------------------------------
-// Comunicação com a PokéAPI
-// A PokéAPI é somente leitura: só aceita o método GET.
-// ---------------------------------------------------------------
-const TOTAL_LISTA = 151;   // quantos Pokémons a lista mostra (1ª geração). Troque por 1025 para todos.
-const POR_PAGINA = 12;     // quantos cards chegam a cada clique em "Ver mais"
+const TOTAL_LISTA = 151;
+const POR_PAGINA = 12;
 
-// GET em qualquer endereço. Se a API responder com erro (404, 500...), lança uma exceção.
 async function requisitar(url) {
     const resposta = await fetch(url);
     if (!resposta.ok) {
@@ -270,8 +264,6 @@ async function requisitar(url) {
     return await resposta.json();
 }
 
-// GET /pokemon?limit=12&offset=N devolve só nomes e links.
-// Depois buscamos os detalhes de cada um ao mesmo tempo com Promise.all.
 async function buscarPagina(offset) {
     const limite = Math.min(POR_PAGINA, TOTAL_LISTA - offset);
     const lista = await requisitar(API + '/pokemon?limit=' + limite + '&offset=' + offset);
@@ -281,7 +273,6 @@ async function buscarPagina(offset) {
     return detalhes.map(converter);
 }
 
-// ---------- feedback visual: carregando e erro ----------
 function mostrarEsqueletos(container, quantidade) {
     for (let i = 0; i < quantidade; i++) {
         const card = document.createElement('div');
@@ -321,9 +312,9 @@ function mostrarErro(container, texto, aoTentarDeNovo) {
 async function iniciarLista(soFavoritos) {
     const container = document.getElementById('cards');
     const botaoMais = document.getElementById('ver-mais');
-    const usaApi = !soFavoritos;     // na página inicial a lista vem da PokéAPI
+    const usaApi = !soFavoritos;
     let base = [];
-    let proximoOffset = 0;           // de onde começa a próxima página da API
+    let proximoOffset = 0;
     let carregando = false;
 
     if (soFavoritos) {
@@ -344,7 +335,6 @@ async function iniciarLista(soFavoritos) {
         }
     }
 
-    // Busca a próxima página na API, mostrando carregando enquanto espera e erro se falhar.
     async function carregarMais() {
         if (carregando) return;
         carregando = true;
@@ -386,7 +376,6 @@ async function iniciarLista(soFavoritos) {
 
         container.innerHTML = '';
 
-        // na lista da API já chegam 12 por vez, então mostramos tudo que foi carregado
         const visiveis = usaApi ? lista : lista.slice(0, estado.quantidade);
         for (let i = 0; i < visiveis.length; i++) {
             container.appendChild(criarCard(visiveis[i], i, animar, aoFavoritar));
